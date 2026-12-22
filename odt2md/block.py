@@ -225,6 +225,8 @@ def locate_blocks(xml):
     for elt in xml:
         if elt.tag in (ns.text('h'), ns.text('p')):
             yield elt
+        elif elt.tag == ns.text('section'):
+            yield from locate_blocks(elt)
         elif elt.tag in _ignored_blocks:
             pass
         else:
